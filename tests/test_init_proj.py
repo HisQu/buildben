@@ -1415,8 +1415,25 @@ def test_scaffolded_project_includes_docs_scaffold(bube_test_project: Path) -> N
     ):
         assert (bube_test_project / filename).is_file()
     issue_template = bube_test_project / ".github/ISSUE_TEMPLATE/work-item.md"
-    assert "/bube_test_tmp/blob/main/CONTRIBUTING.md#issues-and-backlog" in (
-        issue_template.read_text(encoding="utf-8")
+    issue_body = issue_template.read_text(encoding="utf-8")
+    assert "/bube_test_tmp/blob/main/CONTRIBUTING.md#issues-and-backlog" in issue_body
+    assert "## <Priority>" not in issue_body
+    setup = (docs / "Development.md").read_text(encoding="utf-8")
+    for prefix, count in (("priority", 3), ("effort", 3), ("type", 8)):
+        assert setup.count(f"gh label create '{prefix}/") == count
+
+    backlog = bube_test_project / "BACKLOG.md"
+    original_backlog = backlog.read_text(encoding="utf-8")
+    classification_example = (
+        r"[P2 / E2 \[Bug\] - *Example*](#issue-42)"
+        "\n"
+        "[Earlier classification](#previous-classification)\n"
+        '\n<a id="previous-classification"></a>\n'
+        '\n<a id="issue-42"></a>\n'
+        "\n## P2 / E2 [Bug] - *Example*\n"
+    )
+    backlog.write_text(
+        original_backlog + "\n" + classification_example, encoding="utf-8"
     )
     ET.parse(docs / "assets" / "docs-reading-map.svg")
     _run(
@@ -1424,6 +1441,22 @@ def test_scaffolded_project_includes_docs_scaffold(bube_test_project: Path) -> N
         cwd=bube_test_project,
         env=_project_env(bube_test_project),
     )
+    invalid_backlog = classification_example.replace('id="issue-42"', 'id="issue-43"')
+    backlog.write_text(original_backlog + "\n" + invalid_backlog, encoding="utf-8")
+    with pytest.raises(AssertionError, match="missing anchor #issue-42"):
+        _run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "tests/test_documentation.py",
+                "-k",
+                "BACKLOG",
+            ],
+            cwd=bube_test_project,
+            env=_project_env(bube_test_project),
+        )
 
 
 def test_scaffolded_project_includes_project_neutral_mermaid_templates(

@@ -95,6 +95,8 @@ submitting a change.
 > 1) Search open and closed issues and the backlog for the same work. Keep two-way links between related issues using their full URLs. Preserve relevant closed history.
 > 1) For a complete fix, use a closing issue reference in the PR to main and remove the backlog entry in the same change. Use an ordinary reference for a partial fix and keep unresolved scope open. Add a CHANGELOG.md entry only when the change has a notable user- or contributor-facing effect.
 > 1) **Types:**
+>       - **Bug**: Confirmed defect.
+>       - **Feature**: New functionality.
 >       - **Bug risk**: Potential defect with concrete evidence, not yet confirmed.
 >       - **Code smell**: Implementation, architectural, maintainability or clarity issue that is not currently a defect.
 >       - **Docs drift**: Documentation is stale, incomplete, or inconsistent.
@@ -116,6 +118,8 @@ submitting a change.
 > <br>
 > 
 > # Pass: short name
+>
+> <a id="issue-NUMBER"></a>
 >
 > ## <Priority> / <Effort> [<Type>] - *Short problem title*
 > - **Issue:** https://github.com/OWNER/REPO/issues/NUMBER
@@ -178,6 +182,27 @@ continue independent authorized work.
 ---
 
 <br>
+
+### Classification
+
+GitHub issue labels own Priority, Effort, and Type. At triage, assign exactly
+one label in each of the following categories. Incoming reports can await
+classification, including issues that already have `accepted`. Keep issue titles
+concise and put evidence in the issue body.
+
+| Category | Labels |
+| --- | --- |
+| Priority | `priority/P1`, `priority/P2`, `priority/P3` |
+| Effort | `effort/E1`, `effort/E2`, `effort/E3` |
+| Type | `type/bug`, `type/bug-risk`, `type/feature`, `type/code-smell`, `type/docs-drift`, `type/tooling`, `type/security`, `type/question` |
+
+When reclassifying, read the current labels, add the intended classification,
+and remove only the superseded labels in those categories. Confirm the result
+and preserve unrelated labels. Use the confirmed values in the backlog heading
+and TOC. Keep the entry anchored at `#issue-<number>` and retain published
+anchors when changing headings would break existing links. Backlog placement
+determines scheduling. Record incomplete writes in the active TODO and carry
+them into the existing unfinished-work handoff if still pending.
 
 # Documentation and generated files
 
