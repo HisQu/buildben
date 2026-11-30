@@ -61,6 +61,8 @@ installer verification, and release procedures.
 > - **Why not fixed now:** scope, risk, uncertainty, or user decision needed
 > - **Suggested next step:** smallest reasonable follow-up. If applicable, reference related issues by URL.
 > 
+> <a id="issue-NUMBER"></a>
+>
 > ## <Priority> / <Effort> [<Type>] - *Short problem title*
 > - **Issue:** https://github.com/OWNER/REPO/issues/NUMBER
 > - **Area:** `path/or/symbol`
@@ -69,6 +71,8 @@ installer verification, and release procedures.
 > <br>
 > 
 > # Pass: short name
+>
+> <a id="issue-NUMBER"></a>
 >
 > ## <Priority> / <Effort> [<Type>] - *Short problem title*
 > - **Issue:** https://github.com/OWNER/REPO/issues/NUMBER

@@ -130,6 +130,8 @@ submitting a change.
 > - **Context:** explanation to ensure the problem is understood in the big-picture of the repo.
 > - **Suggested next step:** smallest reasonable follow-up. If applicable, reference related issues by URL.
 > 
+> <a id="issue-NUMBER"></a>
+>
 > ## <Priority> / <Effort> [<Type>] - *Short problem title*
 > - **Issue:** https://github.com/OWNER/REPO/issues/NUMBER
 > - **Area:** `path/or/symbol`
@@ -138,6 +140,8 @@ submitting a change.
 > <br>
 > 
 > # Pass: another name
+>
+> <a id="issue-NUMBER"></a>
 >
 > ## <Priority> / <Effort> [<Type>] - *Short problem title*
 > - **Issue:** https://github.com/OWNER/REPO/issues/NUMBER
