@@ -35,6 +35,8 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 
 # Planned Passes
 
+Use issue-number anchors for work item links in the table of contents.
+
 <!-- Add issue-backed Passes here in execution order. The contribution guide shows the entry format. -->
 
 # Deferred

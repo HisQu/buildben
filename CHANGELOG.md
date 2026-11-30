@@ -68,6 +68,9 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 ### 🛠️ Changed
 
+- Classify GitHub issues with priority, effort, and type labels. Backlog links
+  keep a stable issue-number anchor when classifications change.
+
 - New project scaffolds declare prototype stage in the generated `AGENTS.md`.
 
 <br>

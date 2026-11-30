@@ -15,9 +15,9 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 1. [Backlog](#backlog)
    1. [Table Of Contents](#table-of-contents)
 2. [Planned Pass 1 — Release payload cache filtering](#planned-pass-1--release-payload-cache-filtering)
-   1. [P2 / E2 \[Tooling\] - *Exclude interpreter caches from release payloads*](#p2--e2-tooling---exclude-interpreter-caches-from-release-payloads)
+   1. [P2 / E2 \[Tooling\] - *Exclude interpreter caches from release payloads*](#issue-8)
 3. [Deferred](#deferred)
-   1. [P3 / E2 \[Tooling\] - *Native installation proof remains pending*](#p3--e2-tooling---native-installation-proof-remains-pending)
+   1. [P3 / E2 \[Tooling\] - *Native installation proof remains pending*](#issue-9)
 
 <br>
 
@@ -28,6 +28,8 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 
 
 # Planned Pass 1 — Release payload cache filtering
+
+<a id="issue-8"></a>
 
 ## P2 / E2 [Tooling] - *Exclude interpreter caches from release payloads*
 - **Issue:** https://github.com/HisQu/buildben/issues/8
@@ -40,6 +42,8 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 <br>
 
 # Deferred
+
+<a id="issue-9"></a>
 
 ## P3 / E2 [Tooling] - *Native installation proof remains pending*
 - **Issue:** https://github.com/HisQu/buildben/issues/9

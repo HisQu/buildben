@@ -118,6 +118,20 @@ gh label list --repo "$REPO"
 gh label create accepted --repo "$REPO" --description 'Focused work' --color 0e8a16
 gh label create 'needs info' --repo "$REPO" --description 'A specific information gap blocks the next step' --color fbca04
 gh label create Deferred --repo "$REPO" --description 'Deliberately retained for later' --color cfd3d7
+gh label create 'priority/P1' --repo "$REPO" --description 'Should be handled as soon as possible' --color B60205
+gh label create 'priority/P2' --repo "$REPO" --description 'Should be handled before the next release or milestone' --color D93F0B
+gh label create 'priority/P3' --repo "$REPO" --description 'Useful cleanup for a later focused Pass' --color F9D0C4
+gh label create 'effort/E1' --repo "$REPO" --description 'Deserves its own focused Pass' --color 0052CC
+gh label create 'effort/E2' --repo "$REPO" --description 'Can be batched with a few other issues' --color 1D76DB
+gh label create 'effort/E3' --repo "$REPO" --description 'Can be batched with many other issues' --color BFDADC
+gh label create 'type/bug' --repo "$REPO" --description 'Confirmed defect' --color 5319E7
+gh label create 'type/bug-risk' --repo "$REPO" --description 'Potential defect with concrete evidence' --color 5319E7
+gh label create 'type/feature' --repo "$REPO" --description 'New functionality' --color 5319E7
+gh label create 'type/code-smell' --repo "$REPO" --description 'Implementation, architecture, maintainability, or clarity issue' --color 5319E7
+gh label create 'type/docs-drift' --repo "$REPO" --description 'Stale, incomplete, or inconsistent documentation' --color 5319E7
+gh label create 'type/tooling' --repo "$REPO" --description 'Build, test, lint, type checking, or development workflow issue' --color 5319E7
+gh label create 'type/security' --repo "$REPO" --description 'Evidence-backed security risk' --color 5319E7
+gh label create 'type/question' --repo "$REPO" --description 'Design, behavior, or ownership uncertainty' --color 5319E7
 ```
 
 When Actions is unavailable, add a label directly with
