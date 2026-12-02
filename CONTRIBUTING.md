@@ -90,13 +90,19 @@ needed. Independent Tasks within an authorized Pass may continue. A planned
 Pass heading does not authorize starting it. Scheduling reopened issues
 requires a fresh decision.
 
-Keep one active checklist in `TODO.md` beside `PLAN.md`. Several checklist
-steps may serve one issue. Before closing or archiving the checklist, transfer
-durable follow-up to the appropriate issue and linked backlog entry when
-selected. Carry any unfinished GitHub operation, its source evidence, and its
-current outcome through the Pass's existing unfinished-work handoff. When
-GitHub is unavailable, retain findings locally as pending publication and
-continue independent authorized work.
+Use `agents/draft-pr/` for the working `DESIGN.md`, `PLAN.md`, and `TODO.md`.
+Index the managed Design, approved Plan, Tasks, and Pass report in the draft PR.
+Apply the installed `agent-workflow` skill for preparation and integration.
+The Design can be staged explicitly to open the draft PR. Publish the working
+Plan and Tasks in comments and retire tracked planning documents before final
+verification. Keep reusable procedures in `agents/dev/` and experiments in
+`agents/tmp/`.
+
+Several Tasks may serve one issue. Preserve durable follow-up in the appropriate
+issue and linked backlog entry. Before retiring local documents, preserve their
+content and transfer pending GitHub operations, evidence, and outcomes through
+the existing unfinished-work handoff. Continue independent authorized work
+when publication is pending.
 
 ### Classification
 

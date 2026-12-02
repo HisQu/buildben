@@ -200,3 +200,8 @@ Temporary Items
 *Zone.Identifier
 
 <frontend_gitignore>
+
+# Agent workflow working files
+/agents/tmp/
+/agents/draft-pr/PLAN.md
+/agents/draft-pr/TODO.md

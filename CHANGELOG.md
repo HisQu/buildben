@@ -76,6 +76,10 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 - New project scaffolds declare prototype stage in the generated `AGENTS.md`.
 
+- Generated repositories use PR-centric preparation and delivery guidance,
+  protect working planning files against routine staging, and document the
+  standard PR lifecycle label setup.
+
 <br>
 
 ### 🗑️ Deprecated
