@@ -1085,6 +1085,10 @@ def test_scaffold_copy_preserves_active_pass_artifacts(tmp_path: Path) -> None:
     todo.write_bytes(todo_bytes)
     plan.write_bytes(plan_bytes)
     design.write_bytes(design_bytes)
+    legacy_todo = project_root / "TODO.md"
+    legacy_plan = project_root / "PLAN.md"
+    legacy_todo.write_bytes(todo_bytes)
+    legacy_plan.write_bytes(plan_bytes)
 
     transfers = scaffolder._project_template_transfers(
         project_root, "sample_project", frontend=False
@@ -1098,6 +1102,8 @@ def test_scaffold_copy_preserves_active_pass_artifacts(tmp_path: Path) -> None:
     assert todo.read_bytes() == todo_bytes
     assert plan.read_bytes() == plan_bytes
     assert design.read_bytes() == design_bytes
+    assert legacy_todo.read_bytes() == todo_bytes
+    assert legacy_plan.read_bytes() == plan_bytes
 
     scratch = project_root / "agents" / "tmp"
     scratch.mkdir()
@@ -1123,6 +1129,7 @@ def test_scaffolded_project_includes_project_backlog(
     assert (bube_test_project / "BACKLOG.md").is_file()
     assert not (bube_test_project / "TODO.md").exists()
     assert not (bube_test_project / "PLAN.md").exists()
+    assert not (bube_test_project / "DESIGN.md").exists()
     assert not (bube_test_project / "agents" / "draft-pr").exists()
 
 

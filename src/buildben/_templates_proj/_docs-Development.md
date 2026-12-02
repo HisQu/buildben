@@ -118,13 +118,18 @@ python -m pip install -e ".[rag]" --group dev
 ## GitHub repository setup
 
 After creating the GitHub repository, use its actual owner and repository name
-for `REPO`. List existing labels and run only the missing label creation
-commands before merging the issue workflow to the default branch. The lifecycle
-labels apply to PRs. Keep unrelated labels and definitions in place.
+for `REPO`. List all existing labels before merging the issue workflow to the
+default branch.
 
 ```bash
 REPO='OWNER/REPO'
-gh label list --repo "$REPO"
+gh api --paginate "repos/$REPO/labels?per_page=100" --jq '.[].name'
+```
+
+Run only the commands for missing labels. This preserves existing descriptions,
+colors, and unrelated labels. The six lifecycle labels apply to PRs.
+
+```bash
 gh label create accepted --repo "$REPO" --description 'Focused work' --color 0e8a16
 gh label create 'needs info' --repo "$REPO" --description 'A specific information gap blocks the next step' --color fbca04
 gh label create Deferred --repo "$REPO" --description 'Deliberately retained for later' --color cfd3d7
@@ -150,7 +155,7 @@ gh label create failed-integration --repo "$REPO" --description 'Target integrat
 gh label create abandoned --repo "$REPO" --description 'Explicitly discontinued work' --color 6e7781
 ```
 
-When Actions is unavailable, add a label directly with
+When the issue workflow is unavailable, label an issue directly with
 `gh issue edit NUMBER --repo OWNER/REPO --add-label LABEL`.
 
 ## Use Git worktrees
