@@ -4,9 +4,9 @@ Before making changes, read [Contributing](CONTRIBUTING.md) and follow its share
 conventions. Consult the relevant [Development](docs/Development.md) guides.
 
 GitHub Issues hold durable work. `BACKLOG.md` orders planned Passes.
-`TODO.md` beside `PLAN.md` holds the active Pass checklist. `CHANGELOG.md`
-records notable delivered changes. `CONTRIBUTING.md` owns the shared rules
-for these records.
+`agents/draft-pr/TODO.md` holds the active checklist. `CHANGELOG.md` records
+notable delivered changes. Follow `CONTRIBUTING.md` and the installed
+`agent-workflow` skill for shared Pass-Preparation and PR delivery.
 
 ## Project stage
 
@@ -29,8 +29,8 @@ planning and carrying out changes.
 - Inspect the existing owner and shared helpers before adding an implementation;
   warn the user when documented paths appear stale.
 - Check [BACKLOG.md](BACKLOG.md) and assess related durable work for the pass.
-- Keep one authoritative active checklist beside its plan. Before closing a
-  pass, transfer unfinished work according to the shared contribution rules.
+- Keep one authoritative active checklist per Pass. Preserve durable documents
+  and unfinished work according to the contribution rules before cleanup.
 
 ## Documentation rules
 - Follow the canonical [documentation rules](docs/README.md#documentation-rules),

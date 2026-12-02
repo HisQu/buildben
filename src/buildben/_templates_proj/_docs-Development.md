@@ -119,7 +119,8 @@ python -m pip install -e ".[rag]" --group dev
 
 After creating the GitHub repository, use its actual owner and repository name
 for `REPO`. List existing labels and run only the missing label creation
-commands before merging the issue workflow to the default branch.
+commands before merging the issue workflow to the default branch. The lifecycle
+labels apply to PRs. Keep unrelated labels and definitions in place.
 
 ```bash
 REPO='OWNER/REPO'
@@ -141,12 +142,22 @@ gh label create 'type/docs-drift' --repo "$REPO" --description 'Stale, incomplet
 gh label create 'type/tooling' --repo "$REPO" --description 'Build, test, lint, type checking, or development workflow issue' --color 5319E7
 gh label create 'type/security' --repo "$REPO" --description 'Evidence-backed security risk' --color 5319E7
 gh label create 'type/question' --repo "$REPO" --description 'Design, behavior, or ownership uncertainty' --color 5319E7
+gh label create preparing --repo "$REPO" --description 'Settled Design and active Pass-Preparation' --color 2f81f7
+gh label create planned --repo "$REPO" --description 'Complete Plan awaiting approval' --color a371f7
+gh label create in-progress --repo "$REPO" --description 'Authorized Pass execution' --color 1a7f37
+gh label create failed-implementation --repo "$REPO" --description 'Execution cannot currently complete' --color d1242f
+gh label create failed-integration --repo "$REPO" --description 'Target integration cannot currently complete' --color bc4c00
+gh label create abandoned --repo "$REPO" --description 'Explicitly discontinued work' --color 6e7781
 ```
 
 When Actions is unavailable, add a label directly with
 `gh issue edit NUMBER --repo OWNER/REPO --add-label LABEL`.
 
 ## Use Git worktrees
+
+Reuse a preparation checkout for the corresponding Pass. The installed
+`agent-workflow` skill covers preparation and approval. See
+[Contributing](../CONTRIBUTING.md) for the working document paths.
 
 The optional `worktree-create` recipe makes a separate checkout from a Git
 branch, tag, or commit and installs its locked dependencies into that checkout's

@@ -1074,12 +1074,17 @@ def test_scaffold_copy_preserves_active_pass_artifacts(tmp_path: Path) -> None:
 
     project_root = tmp_path / "active project"
     project_root.mkdir()
-    todo = project_root / "TODO.md"
-    plan = project_root / "PLAN.md"
-    todo_bytes = b"# Active pass\n\n- [ ] Complete the selected work\n"
+    documents = project_root / "agents" / "draft-pr"
+    documents.mkdir(parents=True)
+    todo = documents / "TODO.md"
+    plan = documents / "PLAN.md"
+    design = documents / "DESIGN.md"
+    todo_bytes = b"# Active Pass\n\n- [ ] Complete the selected work\n"
     plan_bytes = b"# Plan\n\nComplete the selected work without losing tasks.\n"
+    design_bytes = b"# Design\n\nPreserve the settled design.\n"
     todo.write_bytes(todo_bytes)
     plan.write_bytes(plan_bytes)
+    design.write_bytes(design_bytes)
 
     transfers = scaffolder._project_template_transfers(
         project_root, "sample_project", frontend=False
@@ -1092,6 +1097,23 @@ def test_scaffold_copy_preserves_active_pass_artifacts(tmp_path: Path) -> None:
 
     assert todo.read_bytes() == todo_bytes
     assert plan.read_bytes() == plan_bytes
+    assert design.read_bytes() == design_bytes
+
+    scratch = project_root / "agents" / "tmp"
+    scratch.mkdir()
+    (scratch / "experiment.md").write_text("Temporary evidence", encoding="utf-8")
+    _git_output(project_root, "init")
+    _git_output(project_root, "add", "--", "agents")
+    staged = _git_output(
+        project_root,
+        "diff",
+        "--cached",
+        "--name-only",
+        "--",
+        "agents/draft-pr",
+        "agents/tmp",
+    )
+    assert staged.splitlines() == ["agents/draft-pr/DESIGN.md"]
 
 
 def test_scaffolded_project_includes_project_backlog(
@@ -1101,6 +1123,7 @@ def test_scaffolded_project_includes_project_backlog(
     assert (bube_test_project / "BACKLOG.md").is_file()
     assert not (bube_test_project / "TODO.md").exists()
     assert not (bube_test_project / "PLAN.md").exists()
+    assert not (bube_test_project / "agents" / "draft-pr").exists()
 
 
 def test_scaffolded_project_includes_typer_cli_scaffold(
