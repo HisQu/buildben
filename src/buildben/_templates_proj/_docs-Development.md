@@ -7,6 +7,7 @@ Read [Contributing](../CONTRIBUTING.md) for the contribution workflow and shared
 - [Work in the project](#work-in-the-project)
   - [Set up development](#set-up-development)
   - [Run checks](#run-checks)
+  - [Agent-owned development workflows](#agent-owned-development-workflows)
   - [Maintainer environment](#maintainer-environment)
   - [GitHub repository setup](#github-repository-setup)
   - [Use Git worktrees](#use-git-worktrees)
@@ -87,6 +88,14 @@ For Unix staging changes, follow the
 [Unix installer staging verification procedure](#unix-installer-staging-verification).
 Keep lifecycle link checks intact; direct-package smoke does not establish
 installer staging or saved-uninstaller behavior.
+
+## Agent-owned development workflows
+
+Keep reusable agent-owned procedures in [`agents/dev/`](../agents/dev/README.md).
+Use `/tmp/` or the repository's established scratch location for one-off
+probes and intermediate files. Official development tooling still uses its
+established directories and task runners. Document and validate maintained
+procedures, and use the repository's issue process to propose promotion.
 
 ## Maintainer environment
 

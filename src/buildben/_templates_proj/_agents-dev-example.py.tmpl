@@ -1,0 +1,22 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
+"""Report the project name and supported Python versions from the checkout."""
+
+import tomllib
+from pathlib import Path
+
+
+def main() -> None:
+    """Read project metadata from the repository root."""
+    project_file = Path("pyproject.toml")
+    if not project_file.is_file():
+        raise SystemExit("Run from the repository root.")
+    with project_file.open("rb") as stream:
+        project = tomllib.load(stream)["project"]
+    print(f"{project['name']} requires Python {project['requires-python']}.")
+
+
+if __name__ == "__main__":
+    main()

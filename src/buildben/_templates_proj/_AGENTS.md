@@ -20,6 +20,10 @@ planning and carrying out changes.
 - The manual workflow checks the selected workflow ref and target tag before it requests the PyPI environment or OIDC token. GitHub Release creation on a valid tag remains available when PyPI is disabled.
 
 ## Repo routing and project rules
+- Use [`agents/dev/`](agents/dev/README.md) for maintained, reusable
+  agent-owned workflows. Follow the repository's existing conventions for
+  official development tooling and use scratch space for one-off work.
+  Propose useful candidates for official tooling through the issue workflow.
 - Follow [Working conventions](CONTRIBUTING.md#working-conventions) and the
   [repository layout](docs/Development.md#repository-routing).
 - Inspect the existing owner and shared helpers before adding an implementation;
