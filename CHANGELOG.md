@@ -57,6 +57,9 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 ### ✨ Added
 
+- Scaffold `agents/dev/` with agent-owned workflow guidance and reusable Bash
+  and standalone Python examples.
+
 - Scaffold an issue template and acceptance workflow with linked contribution,
   backlog, and changelog guidance.
 

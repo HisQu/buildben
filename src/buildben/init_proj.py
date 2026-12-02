@@ -82,6 +82,7 @@ def _project_directories(
     :return: Directories to create before copying templates.
     """
     directories = [
+        project_root / "agents" / "dev",
         project_root / "tests",
         project_root / "assets",
         project_root / "examples",
@@ -133,6 +134,9 @@ def _project_template_transfers(
         "_CONTRIBUTING.md": project_root / "CONTRIBUTING.md",
         "_CHANGELOG.md": project_root / "CHANGELOG.md",
         "_BACKLOG.md": project_root / "BACKLOG.md",
+        "_agents-dev-README.md": project_root / "agents" / "dev" / "README.md",
+        "_agents-dev-example.sh": project_root / "agents" / "dev" / "example.sh",
+        "_agents-dev-example.py.tmpl": project_root / "agents" / "dev" / "example.py",
         "_docs-README.md": project_root / "docs" / "README.md",
         "_docs-EXAMPLES.md": project_root / "docs" / "EXAMPLES.md",
         "_docs-How-To-User-Guides.md": project_root / "docs" / "How-To-User-Guides.md",

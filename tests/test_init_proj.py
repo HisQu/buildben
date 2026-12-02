@@ -214,6 +214,12 @@ def test_default_generation_does_not_require_frontend_assets_or_tools(
     assert result.returncode == 0, result.stdout + result.stderr
     project = tmp_path / "DefaultProject"
     assert not (project / "frontend").exists()
+    workflow_root = project / "agents" / "dev"
+    assert {file.name for file in workflow_root.iterdir()} == {
+        "README.md",
+        "example.sh",
+        "example.py",
+    }
     listing = _run_just_recipe(project, _project_env(project), "--list")
     assert listing.returncode == 0, listing.stdout + listing.stderr
     unavailable = _run_just_recipe(project, _project_env(project), "front", "dev")
@@ -300,6 +306,7 @@ def test_frontend_cli_generation_does_not_require_frontend_tools(
 
     assert result.returncode == 0, result.stdout + result.stderr
     project = tmp_path / "Capitalized_Frontend"
+    assert (project / "agents" / "dev" / "example.py").is_file()
     listing = _run_just_recipe(project, _project_env(project), "--list", "front")
     assert listing.returncode == 0, listing.stdout + listing.stderr
 
