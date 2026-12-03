@@ -6,7 +6,8 @@ links to the relevant [development procedures](docs/Development.md).
 GitHub Issues hold durable work. `BACKLOG.md` orders planned Passes.
 `agents/draft-pr/TODO.md` holds the active checklist. `CHANGELOG.md` records
 notable delivered changes. Follow `CONTRIBUTING.md` and the installed
-`agent-workflow` skill for shared Pass-Preparation and PR delivery.
+`agent-workflow` skill for shared Pass-Preparation and PR delivery. Use the installed Modes
+guide for Goal, Design, Plan, and Task records.
 
 Follow the canonical [Windows installer verification procedure](README.md#windows-installer-verification-procedure) before continuing Windows installer work. From WSL, never launch native Windows test executables (including PowerShell, Windows Python/pytest, `cmd.exe`, or Windows `uv`), directly or through helpers.
 
