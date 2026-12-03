@@ -12,7 +12,8 @@ and the platform instructions it links to before running project checks.
 
 Use `agents/draft-pr/` in the shared Pass checkout. The installed
 `agent-workflow` skill defines preparation and integration. The draft PR
-indexes the Design, Plan, Tasks, and Pass report.
+indexes the applicable Goal, Design, Plan, Tasks, and Pass report. Working
+Goal, Plan, and Tasks files stay outside routine staging.
 
 Use the label definitions in the [scaffold repository setup](../src/buildben/_templates_proj/_docs-Development.md#github-repository-setup)
 for Buildben too. List existing labels and create missing definitions while

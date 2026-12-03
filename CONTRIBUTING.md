@@ -90,11 +90,12 @@ needed. Independent Tasks within an authorized Pass may continue. A planned
 Pass heading does not authorize starting it. Scheduling reopened issues
 requires a fresh decision.
 
-Use `agents/draft-pr/` for the working `DESIGN.md`, `PLAN.md`, and `TODO.md`.
-Index the managed Design, approved Plan, Tasks, and Pass report in the draft PR.
+Use `agents/draft-pr/` for the working Goal, Design, Plan, and Task records.
+Use `GOAL.md` for explicit Goal pursuit.
+Index the applicable Goal, managed Design, approved Plan, Tasks, and Pass report in the draft PR.
 Apply the installed `agent-workflow` skill for preparation and integration.
 The Design can be staged explicitly to open the draft PR. Publish the working
-Plan and Tasks in comments and retire tracked planning documents before final
+Goal, Plan, and Tasks through managed PR records and retire tracked planning documents before final
 verification. Keep reusable procedures in `agents/dev/` and experiments in
 `agents/tmp/`.
 

@@ -1079,12 +1079,15 @@ def test_scaffold_copy_preserves_active_pass_artifacts(tmp_path: Path) -> None:
     todo = documents / "TODO.md"
     plan = documents / "PLAN.md"
     design = documents / "DESIGN.md"
+    goal = documents / "GOAL.md"
     todo_bytes = b"# Active Pass\n\n- [ ] Complete the selected work\n"
     plan_bytes = b"# Plan\n\nComplete the selected work without losing tasks.\n"
     design_bytes = b"# Design\n\nPreserve the settled design.\n"
     todo.write_bytes(todo_bytes)
     plan.write_bytes(plan_bytes)
     design.write_bytes(design_bytes)
+    goal_bytes = b"# Goal\n\nPreserve the accepted objective.\n"
+    goal.write_bytes(goal_bytes)
     legacy_todo = project_root / "TODO.md"
     legacy_plan = project_root / "PLAN.md"
     legacy_todo.write_bytes(todo_bytes)
@@ -1102,6 +1105,7 @@ def test_scaffold_copy_preserves_active_pass_artifacts(tmp_path: Path) -> None:
     assert todo.read_bytes() == todo_bytes
     assert plan.read_bytes() == plan_bytes
     assert design.read_bytes() == design_bytes
+    assert goal.read_bytes() == goal_bytes
     assert legacy_todo.read_bytes() == todo_bytes
     assert legacy_plan.read_bytes() == plan_bytes
 
@@ -1127,6 +1131,7 @@ def test_scaffolded_project_includes_project_backlog(
 ) -> None:
     """Generate a durable backlog without creating active pass artifacts."""
     assert (bube_test_project / "BACKLOG.md").is_file()
+    assert not (bube_test_project / "GOAL.md").exists()
     assert not (bube_test_project / "TODO.md").exists()
     assert not (bube_test_project / "PLAN.md").exists()
     assert not (bube_test_project / "DESIGN.md").exists()

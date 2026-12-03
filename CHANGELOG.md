@@ -57,6 +57,9 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 ### ✨ Added
 
+- Repository scaffolds document the Goal record and protect working `GOAL.md`
+  from routine Git staging.
+
 - Scaffold `agents/dev/` with agent-owned workflow guidance and reusable Bash
   and standalone Python examples.
 

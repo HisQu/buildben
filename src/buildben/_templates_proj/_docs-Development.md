@@ -162,7 +162,8 @@ When the issue workflow is unavailable, label an issue directly with
 
 Reuse a preparation checkout for the corresponding Pass. The installed
 `agent-workflow` skill covers preparation and approval. See
-[Contributing](../CONTRIBUTING.md) for the working document paths.
+[Contributing](../CONTRIBUTING.md) for the working document paths. Scaffolds
+protect Goal, Plan, and Tasks from routine staging and allow a Design snapshot.
 
 The optional `worktree-create` recipe makes a separate checkout from a Git
 branch, tag, or commit and installs its locked dependencies into that checkout's
