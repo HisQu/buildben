@@ -18,7 +18,6 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
-import yaml
 
 
 def _run(cmd: list[str], *, cwd: Path, env: dict[str, str]) -> None:
@@ -1459,21 +1458,21 @@ def test_scaffolded_project_includes_docs_scaffold(bube_test_project: Path) -> N
     ):
         assert (bube_test_project / filename).is_file()
     issue_template = bube_test_project / ".github/ISSUE_TEMPLATE/work-item.yml"
-    form = yaml.safe_load(issue_template.read_text(encoding="utf-8"))
-    assert [field["attributes"]["label"] for field in form["body"]] == [
-        "Problem",
-        "Expected outcome",
-        "Evidence",
-    ]
-    assert [field["id"] for field in form["body"]] == [
-        "problem",
-        "expected-outcome",
-        "evidence",
-    ]
-    assert all(
-        field["type"] == "textarea" and field["validations"]["required"] is True
-        for field in form["body"]
-    )
+    form = issue_template.read_text(encoding="utf-8")
+    fields = re.split(r"(?m)^  - type: ", form.split("body:\n", 1)[1])[1:]
+    assert len(fields) == 3
+    for field, (field_id, label) in zip(
+        fields,
+        [
+            ("problem", "Problem"),
+            ("expected-outcome", "Expected outcome"),
+            ("evidence", "Evidence"),
+        ],
+        strict=True,
+    ):
+        assert field.startswith(f"textarea\n    id: {field_id}\n")
+        assert f"\n      label: {label}\n" in field
+        assert "\n    validations:\n      required: true\n" in field
     assert sorted(path.name for path in issue_template.parent.iterdir()) == [
         "work-item.yml"
     ]
