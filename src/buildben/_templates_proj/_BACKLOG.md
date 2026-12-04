@@ -36,6 +36,9 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 # Planned Passes
 
 Use issue-number anchors for work item links in the table of contents.
+Use the [backlog entry format](CONTRIBUTING.md#backlog-entry) to summarize
+Problem and Expected outcome. Include Revisit when under Deferred.
+The [Waiting on upstream](https://github.com/<github_username>/<my_project>/issues?q=is%3Aissue%20is%3Aopen%20label%3Awaiting-on-upstream) view holds externally blocked commitments.
 
 <!-- Add issue-backed Passes here in execution order. The contribution guide shows the entry format. -->
 

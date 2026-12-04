@@ -57,6 +57,8 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 ### ✨ Added
 
+- Generated repositories include a required-field Work item form and separate ready and upstream-blocked issue views.
+
 - Repository scaffolds document the Goal record and protect working `GOAL.md`
   from routine Git staging.
 

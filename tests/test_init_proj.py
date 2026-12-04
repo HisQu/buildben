@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Generator
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -1446,7 +1447,7 @@ def test_scaffolded_project_includes_docs_scaffold(bube_test_project: Path) -> N
         "CONTRIBUTING.md",
         "AGENTS.md",
         "BACKLOG.md",
-        ".github/ISSUE_TEMPLATE/work-item.md",
+        ".github/ISSUE_TEMPLATE/work-item.yml",
         ".github/workflows/issue-accept.yml",
         "docs/README.md",
         "docs/Explanations.md",
@@ -1456,11 +1457,39 @@ def test_scaffolded_project_includes_docs_scaffold(bube_test_project: Path) -> N
         "docs/Development.md",
     ):
         assert (bube_test_project / filename).is_file()
-    issue_template = bube_test_project / ".github/ISSUE_TEMPLATE/work-item.md"
-    issue_body = issue_template.read_text(encoding="utf-8")
-    assert "/bube_test_tmp/blob/main/CONTRIBUTING.md#issues-and-backlog" in issue_body
-    assert "## <Priority>" not in issue_body
+    issue_template = bube_test_project / ".github/ISSUE_TEMPLATE/work-item.yml"
+    form = issue_template.read_text(encoding="utf-8")
+    fields = re.split(r"(?m)^  - type: ", form.split("body:\n", 1)[1])[1:]
+    assert len(fields) == 3
+    for field, (field_id, label) in zip(
+        fields,
+        [
+            ("problem", "Problem"),
+            ("expected-outcome", "Expected outcome"),
+            ("evidence", "Evidence"),
+        ],
+        strict=True,
+    ):
+        assert field.startswith(f"textarea\n    id: {field_id}\n")
+        assert f"\n      label: {label}\n" in field
+        assert "\n    validations:\n      required: true\n" in field
+    assert sorted(path.name for path in issue_template.parent.iterdir()) == [
+        "work-item.yml"
+    ]
+    contributing = (bube_test_project / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    view_queries = {
+        "Ready": 'is:issue is:open label:accepted -label:Deferred -label:waiting-on-upstream -label:"needs info"',
+        "Waiting on upstream": "is:issue is:open label:waiting-on-upstream",
+    }
+    for label, query in view_queries.items():
+        url = contributing.split(f"[{label}](", 1)[1].split(")", 1)[0]
+        parsed = urlsplit(url)
+        assert parsed.netloc == "github.com"
+        assert parsed.path == "/github-user/bube_test_tmp/issues"
+        assert parse_qs(parsed.query) == {"q": [query]}
+    assert "https://github.com/github-user/bube_test_tmp/issues/NUMBER" in contributing
     setup = (docs / "Development.md").read_text(encoding="utf-8")
+    assert "gh label create waiting-on-upstream --repo" in setup
     for prefix, count in (("priority", 3), ("effort", 3), ("type", 8)):
         assert setup.count(f"gh label create '{prefix}/") == count
 

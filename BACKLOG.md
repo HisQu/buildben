@@ -32,12 +32,12 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 <a id="issue-8"></a>
 
 ## P2 / E2 [Tooling] - *Exclude interpreter caches from release payloads*
+
+- **Problem:** Local installer restaging can include Python cache files that
+  are absent from the published payload.
+- **Expected outcome:** Staged installer payloads omit interpreter caches
+  regardless of prior local execution.
 - **Issue:** https://github.com/HisQu/buildben/issues/8
-- **Area:** `src/buildben_dev/packaging/release_stage.py`
-- **Observed while:** restaging the 0.13.0 installer.
-- **Evidence:** local restaging included interpreter caches absent from the published bundle.
-- **Why not fixed now:** the published bundle is correct.
-- **Suggested next step:** exclude interpreter caches, extend the existing release-asset regression and check the parallel PersoDB stager.
 
 <br>
 
@@ -46,9 +46,11 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 <a id="issue-9"></a>
 
 ## P3 / E2 [Tooling] - *Native installation proof remains pending*
+
+- **Problem:** Linux checks leave native Windows and macOS installer behavior
+  unproved.
+- **Expected outcome:** Verify the maintained installer routes on native
+  Windows and macOS.
 - **Issue:** https://github.com/HisQu/buildben/issues/9
-- **Area:** `.github/workflows/ci.yml`, `tests/test_release_install.py`, `tests/test_lifecycle.py`
-- **Observed while:** implementing the AppRC-backed installation lifecycle from WSL.
-- **Evidence:** Linux checks leave native Windows and macOS behavior unverified.
-- **Why not fixed now:** native verification is explicitly deferred.
-- **Suggested next step:** follow the [Windows procedure](README.md#windows-installer-verification-procedure) and [Unix staging procedure](README.md#unix-installer-staging-verification) when native-platform work is authorized.
+- **Revisit when:** Suitable native environments and authorization are
+  available.
