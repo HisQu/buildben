@@ -122,7 +122,7 @@ for `REPO`. List all existing labels before merging the issue workflow to the
 default branch.
 
 ```bash
-REPO='OWNER/REPO'
+REPO='<github_username>/<my_project>'
 gh api --paginate "repos/$REPO/labels?per_page=100" --jq '.[].name'
 ```
 
@@ -132,6 +132,7 @@ colors, and unrelated labels. The six lifecycle labels apply to PRs.
 ```bash
 gh label create accepted --repo "$REPO" --description 'Focused work' --color 0e8a16
 gh label create 'needs info' --repo "$REPO" --description 'A specific information gap blocks the next step' --color fbca04
+gh label create waiting-on-upstream --repo "$REPO" --description 'Committed local work blocked by a specific dependency change' --color 8250df
 gh label create Deferred --repo "$REPO" --description 'Deliberately retained for later' --color cfd3d7
 gh label create 'priority/P1' --repo "$REPO" --description 'Should be handled as soon as possible' --color B60205
 gh label create 'priority/P2' --repo "$REPO" --description 'Should be handled before the next release or milestone' --color D93F0B
@@ -154,6 +155,8 @@ gh label create failed-implementation --repo "$REPO" --description 'Execution ca
 gh label create failed-integration --repo "$REPO" --description 'Target integration cannot currently complete' --color bc4c00
 gh label create abandoned --repo "$REPO" --description 'Explicitly discontinued work' --color 6e7781
 ```
+
+When reviewing dependency upgrades, use the [dependency triage guidance](../CONTRIBUTING.md#dependency-triage).
 
 When the issue workflow is unavailable, label an issue directly with
 `gh issue edit NUMBER --repo OWNER/REPO --add-label LABEL`.

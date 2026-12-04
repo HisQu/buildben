@@ -152,10 +152,10 @@ def _project_template_transfers(
         / ".github"
         / "workflows_inactive"
         / "codecov.yml",
-        "_github-issue-template-work-item.md": project_root
+        "_github-issue-template-work-item.yml": project_root
         / ".github"
         / "ISSUE_TEMPLATE"
-        / "work-item.md",
+        / "work-item.yml",
         "_github-issue-accept.yml": project_root
         / ".github"
         / "workflows"
