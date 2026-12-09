@@ -379,6 +379,8 @@ labels and introduce components before instructions that depend on them:
 
 The root `CONTRIBUTING.md` owns shared working conventions and the normal
 development setup and checks; `AGENTS.md` directs coding agents to those rules.
+`.claude/settings.json` allows routine Claude Code checks, and
+`.codex/config.toml` configures the supported Codex fallback.
 The generated README provides grouped navigation for users and contributors
 instead of duplicating development commands.
 

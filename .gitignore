@@ -10,6 +10,8 @@ db/
 # === Development ======================================================
 .devtools/
 .vscode/
+.claude/settings.local.json
+.claude/worktrees/
 # .gitignore
 
 # === .env =============================================================
