@@ -219,6 +219,7 @@ just worktree-remove "../parser trial" true
 | Small user-facing programs | `examples` |
 | Documentation | `docs` |
 | Release and build helpers | `src/{my_project}_dev/packaging` |
+| Coding agent settings | `.claude/settings.json`; Codex fallback in `.codex/config.toml` |
 | Static assets | `assets` or `docs/assets` |
 | Mermaid starters | `assets/flowchart.IGNORE.mmd` and `assets/classdiagram.IGNORE.mmd` |
 

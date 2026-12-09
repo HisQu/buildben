@@ -32,6 +32,9 @@ behavior or design changes before implementing them. Read the relevant component
 in [Explanations](docs/Explanations.md) and inspect nearby source and
 `git status --short`. Keep unrelated changes untouched, and explain the intended
 change before editing several files. Coding agents must also follow [AGENTS.md](AGENTS.md).
+Claude Code uses the shared `.claude/settings.json`; keep personal overrides in
+the ignored `.claude/settings.local.json`. Codex remains a supported fallback
+through `.codex/config.toml`.
 
 ---
 

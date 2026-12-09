@@ -88,6 +88,7 @@ def _project_directories(
         project_root / "examples",
         project_root / "docs",
         project_root / "docs" / "assets",
+        project_root / ".claude",
         project_root / ".codex",
         project_root / ".github" / "ISSUE_TEMPLATE",
         project_root / ".github" / "workflows",
@@ -147,6 +148,7 @@ def _project_template_transfers(
         / "docs"
         / "assets"
         / "docs-reading-map.svg",
+        "_.claude_settings.json": project_root / ".claude" / "settings.json",
         "_.codex_config.toml": project_root / ".codex" / "config.toml",
         "_github-codecov.yml": project_root
         / ".github"
