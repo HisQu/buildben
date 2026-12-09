@@ -147,7 +147,7 @@ def _project_template_transfers(
         / "docs"
         / "assets"
         / "docs-reading-map.svg",
-        "_.codex_config.toml": project_root / ".codex" / ".codex_config.toml",
+        "_.codex_config.toml": project_root / ".codex" / "config.toml",
         "_github-codecov.yml": project_root
         / ".github"
         / "workflows_inactive"

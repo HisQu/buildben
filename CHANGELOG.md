@@ -97,6 +97,10 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 ### 🐛 Fixed
 
+- Generated projects write the Codex configuration to `.codex/config.toml`,
+  where Codex reads project settings, instead of `.codex/.codex_config.toml`.
+  Rename the file in existing generated projects to apply it.
+
 <br>
 
 ### 🔒 Security
