@@ -57,6 +57,11 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 
 ### ✨ Added
 
+- Generated repositories include a Claude Code `.claude/settings.json` that
+  allows routine sync, test, lint, and type-check commands. Their `.gitignore`
+  excludes personal `.claude/settings.local.json` overrides and
+  `.claude/worktrees/`.
+
 - Generated repositories include a required-field Work item form and separate ready and upstream-blocked issue views.
 
 - Repository scaffolds document the Goal record and protect working `GOAL.md`
@@ -96,6 +101,10 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 <br>
 
 ### 🐛 Fixed
+
+- Generated projects write the Codex configuration to `.codex/config.toml`,
+  where Codex reads project settings, instead of `.codex/.codex_config.toml`.
+  Rename the file in existing generated projects to apply it.
 
 <br>
 

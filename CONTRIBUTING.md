@@ -8,7 +8,9 @@ installer verification, and release procedures.
 1. Search [existing issues](https://github.com/HisQu/buildben/issues) and the
    [backlog](BACKLOG.md) for related work.
 2. Follow the [development setup](docs/Development.md#development-setup) and
-   [agent guidance](AGENTS.md) that apply to your work.
+   [agent guidance](AGENTS.md) that apply to your work. Claude Code uses the
+   shared `.claude/settings.json`; keep personal overrides in the ignored
+   `.claude/settings.local.json`.
 3. Run the relevant checks and use a pull request to explain the change and its
    verification.
 

@@ -27,6 +27,8 @@
 | [CHANGELOG.md](../CHANGELOG.md) | Release history and migration notes. |
 | [BACKLOG.md](../BACKLOG.md) | Actionable work deferred from a change. |
 | [AGENTS.md](../AGENTS.md) | Local coding and documentation rules. |
+| [.claude/settings.json](../.claude/settings.json) | Shared Claude Code permissions for routine checks. |
+| [.codex/config.toml](../.codex/config.toml) | Codex fallback settings. |
 | [pyproject.toml](../pyproject.toml) | Package metadata, dependencies, and tool settings. |
 | [justfile](../justfile) | Commands for [development and releases](Development.md#releases). |
 | [cli/app.py](../src/{my_project}/cli/app.py) | The [command-line application](Explanations.md#command-line-application). |

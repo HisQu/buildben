@@ -18,6 +18,8 @@ db/
 .devtools/
 .vscode/
 .omp/
+.claude/settings.local.json
+.claude/worktrees/
 # .gitignore
 
 # === .env ======================================================

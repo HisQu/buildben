@@ -1139,6 +1139,55 @@ def test_scaffolded_project_includes_project_backlog(
     assert not (bube_test_project / "agents" / "draft-pr").exists()
 
 
+def test_scaffolded_project_includes_agent_harness_settings(
+    bube_test_project: Path,
+) -> None:
+    """Generate Claude Code and Codex settings where each harness reads them.
+
+    :param bube_test_project: Project generated for this test.
+    :return: None.
+    """
+    import tomllib
+
+    settings = json.loads(
+        (bube_test_project / ".claude" / "settings.json").read_text(encoding="utf-8")
+    )
+    assert settings["$schema"] == (
+        "https://json.schemastore.org/claude-code-settings.json"
+    )
+    assert set(settings) == {"$schema", "permissions"}
+    assert set(settings["permissions"]) == {"allow"}
+    allowed = settings["permissions"]["allow"]
+    assert "Bash(uv run pytest:*)" in allowed
+    justfile = (bube_test_project / "justfile").read_text(encoding="utf-8")
+    recipes = set(re.findall(r"(?m)^([A-Za-z][\w-]*)\b[^\n:=]*:(?!=)", justfile))
+    for rule in allowed:
+        command = re.fullmatch(r"Bash\((.+):\*\)", rule)
+        assert command, rule
+        assert not re.search(r"push|release|publish", command[1]), rule
+        words = command[1].split()
+        if words[0] == "just" and not words[1].startswith("-"):
+            assert words[1] in recipes, rule
+
+    codex = bube_test_project / ".codex"
+    assert [path.name for path in codex.iterdir()] == ["config.toml"]
+    assert "shell_environment_policy" in tomllib.loads(
+        (codex / "config.toml").read_text(encoding="utf-8")
+    )
+
+    _git_output(bube_test_project, "init")
+    local = ".claude/settings.local.json"
+    worktree = ".claude/worktrees/feature/file.txt"
+    ignored = subprocess.run(
+        ["git", "check-ignore", "--", local, worktree, ".claude/settings.json"],
+        cwd=bube_test_project,
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    assert ignored.stdout.splitlines() == [local, worktree]
+
+
 def test_scaffolded_project_includes_typer_cli_scaffold(
     bube_test_project: Path,
 ) -> None:
