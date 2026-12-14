@@ -171,7 +171,7 @@ protect Goal, Plan, and Tasks from routine staging and allow a Design snapshot.
 The optional `worktree-create` recipe makes a separate checkout from a Git
 branch, tag, or commit and installs its locked dependencies into that checkout's
 `.venv`. Run `just lock`, then commit `uv.lock` and `pylock.toml` on the base
-branch first. This workflow needs uv, while the
+branch first. This recipe needs uv, while the
 [normal contributor setup](#set-up-development) does not.
 
 Run the command from the project repository. The recipe adds the new checkout
