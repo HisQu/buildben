@@ -22,7 +22,7 @@ planning and carrying out changes.
 
 ## Repo routing and project rules
 - Use [`agents/dev/`](agents/dev/README.md) for maintained, reusable
-  agent-owned workflows. Follow the repository's existing conventions for
+  agent-owned dev routines. Follow the repository's existing conventions for
   official development tooling and use scratch space for one-off work.
   Propose useful candidates for official tooling through the issue workflow.
 - Follow [Working conventions](CONTRIBUTING.md#working-conventions) and the

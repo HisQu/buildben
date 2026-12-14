@@ -67,8 +67,8 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 - Repository scaffolds document the Goal record and protect working `GOAL.md`
   from routine Git staging.
 
-- Scaffold `agents/dev/` with agent-owned workflow guidance and reusable Bash
-  and standalone Python examples.
+- Scaffold `agents/dev/` with guidance on agent-owned dev routines and reusable
+  Bash and standalone Python examples.
 
 - Scaffold an issue template and acceptance workflow with linked contribution,
   backlog, and changelog guidance.

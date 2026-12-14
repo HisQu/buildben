@@ -1,16 +1,19 @@
-# Agent-owned development workflows
+# Agent-owned dev routines
+
+A dev routine is a command that the repository keeps for a recurring job: a
+`just` recipe, a package script or a script in this folder.
 
 Keep Git-tracked procedures here when future agents are likely to reuse them.
 Use `/tmp/` or the repository's established scratch location for one-off
 experiments, debugging probes, and intermediate files. Keep official tooling
 in its existing task runners and development directories.
 
-Inspect existing workflows first. Reuse or improve a suitable workflow before
-adding another one. Give maintained scripts descriptive names, document their
+Inspect existing dev routines first. Reuse or improve a suitable one before
+adding another. Give maintained scripts descriptive names, document their
 purpose, invocation, working directory, and prerequisites, and validate them
 before relying on them. Preserve meaningful errors and exit codes. Keep
 credentials, private host configuration, generated files, and temporary data
-out of Git. Consolidate obsolete workflows within the approved change scope.
+out of Git. Consolidate obsolete dev routines within the approved change scope.
 
 ## Example checks
 
@@ -30,6 +33,6 @@ uv run --script agents/dev/example.py
 
 If repeated use reveals a gap in official development tooling, follow
 [the repository's issue and backlog workflow](../../CONTRIBUTING.md#issues-and-backlog).
-Describe the gap, link the agent-owned workflow, explain where it has helped,
+Describe the gap, link the agent-owned dev routine, explain where it has helped,
 and propose where the official implementation should live. An issue proposes
 the change. Implementation follows the repository's approval process.

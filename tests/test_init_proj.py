@@ -215,8 +215,8 @@ def test_default_generation_does_not_require_frontend_assets_or_tools(
     assert result.returncode == 0, result.stdout + result.stderr
     project = tmp_path / "DefaultProject"
     assert not (project / "frontend").exists()
-    workflow_root = project / "agents" / "dev"
-    assert {file.name for file in workflow_root.iterdir()} == {
+    dev_routines_root = project / "agents" / "dev"
+    assert {file.name for file in dev_routines_root.iterdir()} == {
         "README.md",
         "example.sh",
         "example.py",

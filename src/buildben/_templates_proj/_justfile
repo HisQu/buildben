@@ -30,7 +30,7 @@ default:
     @just --list
 
 # ---------------------------------------------------------------
-# Optional Git worktree workflows
+# Optional dev routines for Git worktrees
 # ---------------------------------------------------------------
 
 # Create a linked checkout from a frozen commit and sync its own environment.

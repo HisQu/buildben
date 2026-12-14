@@ -7,7 +7,7 @@ Read [Contributing](../CONTRIBUTING.md) for the contribution workflow and shared
 - [Work in the project](#work-in-the-project)
   - [Set up development](#set-up-development)
   - [Run checks](#run-checks)
-  - [Agent-owned development workflows](#agent-owned-development-workflows)
+  - [Agent-owned dev routines](#agent-owned-dev-routines)
   - [Maintainer environment](#maintainer-environment)
   - [GitHub repository setup](#github-repository-setup)
   - [Use Git worktrees](#use-git-worktrees)
@@ -89,7 +89,7 @@ For Unix staging changes, follow the
 Keep lifecycle link checks intact; direct-package smoke does not establish
 installer staging or saved-uninstaller behavior.
 
-## Agent-owned development workflows
+## Agent-owned dev routines
 
 Keep reusable agent-owned procedures in [`agents/dev/`](../agents/dev/README.md).
 Use `/tmp/` or the repository's established scratch location for one-off
@@ -171,7 +171,7 @@ protect Goal, Plan, and Tasks from routine staging and allow a Design snapshot.
 The optional `worktree-create` recipe makes a separate checkout from a Git
 branch, tag, or commit and installs its locked dependencies into that checkout's
 `.venv`. Run `just lock`, then commit `uv.lock` and `pylock.toml` on the base
-branch first. This workflow needs uv, while the
+branch first. This recipe needs uv, while the
 [normal contributor setup](#set-up-development) does not.
 
 Run the command from the project repository. The recipe adds the new checkout
