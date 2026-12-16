@@ -84,6 +84,11 @@ See the [changelog rules](CONTRIBUTING.md#changelog).
 - Classify GitHub issues with priority, effort, and type labels. Backlog links
   keep a stable issue-number anchor when classifications change.
 
+- Generated repositories explain the effort labels E1 to E3 by the size of the
+  work, in one line that links to the
+  [pantry's glossary](https://github.com/markur4/ltcook-pantry/blob/main/docs/Explanations.md#issues-and-pull-requests).
+  The generated `gh label create` commands set matching descriptions.
+
 - New project scaffolds declare prototype stage in the generated `AGENTS.md`.
 
 - Generated repositories use PR-centric preparation and delivery guidance,
