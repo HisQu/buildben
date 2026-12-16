@@ -137,9 +137,9 @@ gh label create Deferred --repo "$REPO" --description 'Deliberately retained for
 gh label create 'priority/P1' --repo "$REPO" --description 'Should be handled as soon as possible' --color B60205
 gh label create 'priority/P2' --repo "$REPO" --description 'Should be handled before the next release or milestone' --color D93F0B
 gh label create 'priority/P3' --repo "$REPO" --description 'Useful cleanup for a later focused Pass' --color F9D0C4
-gh label create 'effort/E1' --repo "$REPO" --description 'Deserves its own focused Pass' --color 0052CC
-gh label create 'effort/E2' --repo "$REPO" --description 'Can be batched with a few other issues' --color 1D76DB
-gh label create 'effort/E3' --repo "$REPO" --description 'Can be batched with many other issues' --color BFDADC
+gh label create 'effort/E1' --repo "$REPO" --description 'Needs several Passes' --color 0052CC
+gh label create 'effort/E2' --repo "$REPO" --description 'Needs one Pass of its own' --color 1D76DB
+gh label create 'effort/E3' --repo "$REPO" --description 'Small and clear, joins a related Pass' --color BFDADC
 gh label create 'type/bug' --repo "$REPO" --description 'Confirmed defect' --color 5319E7
 gh label create 'type/bug-risk' --repo "$REPO" --description 'Potential defect with concrete evidence' --color 5319E7
 gh label create 'type/feature' --repo "$REPO" --description 'New functionality' --color 5319E7

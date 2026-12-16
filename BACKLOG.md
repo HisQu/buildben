@@ -15,7 +15,7 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 1. [Backlog](#backlog)
    1. [Table Of Contents](#table-of-contents)
 2. [Planned Pass 1 — Release payload cache filtering](#planned-pass-1--release-payload-cache-filtering)
-   1. [P2 / E2 \[Tooling\] - *Exclude interpreter caches from release payloads*](#issue-8)
+   1. [P2 / E3 \[Tooling\] - *Exclude interpreter caches from release payloads*](#issue-8)
 3. [Deferred](#deferred)
    1. [P3 / E2 \[Tooling\] - *Native installation proof remains pending*](#issue-9)
 
@@ -31,7 +31,7 @@ Deferred work at the end. Follow the [issues and backlog rules](CONTRIBUTING.md#
 
 <a id="issue-8"></a>
 
-## P2 / E2 [Tooling] - *Exclude interpreter caches from release payloads*
+## P2 / E3 [Tooling] - *Exclude interpreter caches from release payloads*
 
 - **Problem:** Local installer restaging can include Python cache files that
   are absent from the published payload.
